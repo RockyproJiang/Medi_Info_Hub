@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { currentUser, clearSession, isLoggedIn } from './lib/api.js'
@@ -153,6 +153,11 @@ const year = new Date().getFullYear()
       <div class="foot-bottom">
         <span>© {{ year }} 医讯通 · 本站内容为公开信息整理与测算演示，不构成投资建议</span>
         <span class="mono">本平台不销售任何金融产品</span>
+      </div>
+      <div class="foot-beian">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026078608号</a>
+        <span class="foot-beian-sep">&middot;</span>
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502064463" target="_blank" rel="noopener noreferrer"><img src="/beian-icon.png" alt="" class="foot-beian-icon" />京公网安备11010502064463号</a>
       </div>
     </div>
   </footer>
@@ -461,6 +466,37 @@ const year = new Date().getFullYear()
   .head-actions {
     gap: 10px;
   }
+}
+
+.foot-beian {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  font-size: 12px;
+  color: var(--muted, #8a8a8a);
+}
+.foot-beian a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.foot-beian a:hover { color: var(--accent, #0f766e); }
+.foot-beian-sep { opacity: 0.45; }
+.foot-beian-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  max-width: none;
+  flex: 0 0 auto;
+  margin-right: 4px;
+  vertical-align: -3px;
 }
 
 @media (max-width: 560px) {
